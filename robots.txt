@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mol5satedu.github.io/sitemap.xml
