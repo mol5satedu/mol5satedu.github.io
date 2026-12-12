@@ -129,6 +129,32 @@
 .c-faq{max-width:820px;margin:0 auto 10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px}
 .c-faq summary{cursor:pointer;font-weight:800;color:var(--ink);font-size:15.5px}
 .c-faq p{margin:12px 0 0;color:var(--muted);font-size:14.5px;line-height:1.9}
+.c-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;text-align:start}
+.c-field{display:flex;flex-direction:column;gap:7px}
+.c-field-full{grid-column:1/-1}
+.c-label{font-size:13.5px;font-weight:800;color:#204A6B}
+.c-field label{font-size:13.5px;font-weight:800;color:#204A6B}
+.c-field input[type=text],.c-field input[type=tel]{width:100%;border:1px solid #D6E6F4;background:#fff;border-radius:12px;
+  padding:13px 14px;font-size:15px;color:var(--ink);font-family:inherit;transition:.15s}
+.c-field input[type=text]:focus,.c-field input[type=tel]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(69,135,196,.14)}
+.c-opts{display:flex;flex-wrap:wrap;gap:8px}
+.c-opt{position:relative;cursor:pointer}
+.c-opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.c-opt span{display:inline-block;border:1px solid #D6E6F4;background:#fff;border-radius:999px;padding:9px 15px;
+  font-size:13.5px;font-weight:700;color:#33556F;transition:.15s}
+.c-opt input:checked + span{background:linear-gradient(180deg,#EAF3FB,#DCEBF8);border-color:var(--blue);color:#123A5A}
+.c-opt input:focus-visible + span{box-shadow:0 0 0 3px rgba(69,135,196,.25)}
+.c-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.c-btn-wa{background:#25D366;color:#06331A}
+.c-btn-wa:hover{filter:brightness(1.03)}
+.c-small{margin:2px 0 0;font-size:12.5px;color:#7A93A8}
+.c-done{text-align:center;padding:10px 0 4px}
+.c-done-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;
+  background:linear-gradient(180deg,#E7F7EC,#CDEED8);color:#1E8A4C;font-size:24px;font-weight:800}
+.c-done h3{margin:0 0 8px;font-size:21px;color:var(--ink);font-weight:800}
+.c-done p{margin:0 auto 18px;color:var(--muted);font-size:15px;line-height:1.85;max-width:30em}
+.c-sink{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
+@media(max-width:640px){.c-form{grid-template-columns:1fr}}
 .c-sticky{display:none}
 @media(max-width:980px){
   .c-hero-grid{grid-template-columns:1fr;gap:30px}
@@ -343,14 +369,66 @@
   <div class="c-wrap">
     <div class="c-reg">
       <h3>احجز مكانك في الكامب</h3>
-      <p>الحجز على واتساب. دوس على الزرار وابعتلنا بياناتك في رسالة واحدة، وهنرد عليك بتفاصيل الدفع ورابط قناة صفك.</p>
-      <ul class="c-fields">
-        <li>الاسم</li><li>الصف</li><li>المسار</li><li>المدرسة</li><li>رقم الموبايل</li>
-      </ul>
-      <a class="c-btn c-btn-gold" href="https://wa.me/201212424213?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D9%83%D8%A7%D9%85%D8%A8%20MOL5SAT%202027.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%20%0A%D8%A7%D9%84%D8%B5%D9%81%3A%20%0A%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B1%3A%20%0A%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%3A%20%0A%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%3A%20" target="_blank" rel="noopener">افتح واتساب وابعت بياناتك</a>
+      <p>سجّل بياناتك في دقيقة، وبعدها كمّل على واتساب عشان نبعتلك تفاصيل الدفع ورابط قناة صفك.</p>
+      <form id="campForm" class="c-form" action="https://docs.google.com/forms/d/e/1FAIpQLSegirLaqzxDQQkeuPxywoGyGcGmJOUQs6zd10X_YssblPD4Ug/formResponse" method="POST" target="campSink">
+        <div class="c-field">
+          <label for="fName">الاسم</label>
+          <input id="fName" name="entry.171096921" type="text" required autocomplete="name" placeholder="اسمك بالكامل">
+        </div>
+        <div class="c-field">
+          <label for="fSchool">المدرسة</label>
+          <input id="fSchool" name="entry.460873401" type="text" required placeholder="اسم مدرستك">
+        </div>
+        <div class="c-field c-field-full">
+          <label for="fPhone">رقم الموبايل</label>
+          <input id="fPhone" name="entry.1560267413" type="tel" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+        </div>
+        <div class="c-field c-field-full">
+          <span class="c-label">الصف</span>
+          <div class="c-opts">
+            <label class="c-opt"><input type="radio" name="entry.1535402589" value="أولى بكالوريا" required><span>أولى بكالوريا</span></label>
+            <label class="c-opt"><input type="radio" name="entry.1535402589" value="تانية بكالوريا" required><span>تانية بكالوريا</span></label>
+          </div>
+        </div>
+        <div class="c-field c-field-full">
+          <span class="c-label">المسار</span>
+          <div class="c-opts">
+            <label class="c-opt"><input type="radio" name="entry.497422900" value="طب وعلوم حياة" required><span>طب وعلوم حياة</span></label>
+            <label class="c-opt"><input type="radio" name="entry.497422900" value="هندسة وعلوم حاسب"><span>هندسة وعلوم حاسب</span></label>
+            <label class="c-opt"><input type="radio" name="entry.497422900" value="أعمال"><span>أعمال</span></label>
+            <label class="c-opt"><input type="radio" name="entry.497422900" value="آداب وفنون"><span>آداب وفنون</span></label>
+            <label class="c-opt"><input type="radio" name="entry.497422900" value="أولى بكالوريا - بدون مسار"><span>أولى بكالوريا - بدون مسار</span></label>
+          </div>
+        </div>
+        <div class="c-actions c-field-full">
+          <button class="c-btn c-btn-gold" type="submit">سجّل بياناتي</button>
+          <a class="c-btn c-btn-wa" href="https://wa.me/201212424213?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D9%83%D8%A7%D9%85%D8%A8%20MOL5SAT%202027.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%20%0A%D8%A7%D9%84%D8%B5%D9%81%3A%20%0A%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B1%3A%20%0A%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%3A%20%0A%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%3A%20" target="_blank" rel="noopener">أو احجز على واتساب</a>
+        </div>
+        <p class="c-small c-field-full">بياناتك بتوصلنا إحنا بس، ومش بتنشر في أي مكان.</p>
+      </form>
+      <div id="campDone" class="c-done" hidden>
+        <div class="c-done-ic">✓</div>
+        <h3>وصلتنا بياناتك</h3>
+        <p>آخر خطوة: كمّل على واتساب عشان نبعتلك تفاصيل الدفع ورابط قناة صفك.</p>
+        <a class="c-btn c-btn-wa" href="https://wa.me/201212424213?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%81%D9%8A%20%D9%83%D8%A7%D9%85%D8%A8%20MOL5SAT%202027.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%20%0A%D8%A7%D9%84%D8%B5%D9%81%3A%20%0A%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B1%3A%20%0A%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%3A%20%0A%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%3A%20" target="_blank" rel="noopener">كمّل على واتساب للدفع</a>
+      </div>
+      <iframe name="campSink" class="c-sink" title="form sink" aria-hidden="true" tabindex="-1"></iframe>
     </div>
   </div>
 </section>
+<script>
+(function(){
+  var f=document.getElementById('campForm'), d=document.getElementById('campDone');
+  if(!f||!d) return;
+  f.addEventListener('submit', function(){
+    setTimeout(function(){
+      f.hidden = true;
+      d.hidden = false;
+      try { d.scrollIntoView({block:'center'}); } catch(e) {}
+    }, 900);
+  });
+})();
+</script>
 
 <section class="c-section">
   <div class="c-wrap">
