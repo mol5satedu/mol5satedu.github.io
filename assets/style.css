@@ -191,3 +191,23 @@ ul.files li i{font-style:normal;color:var(--blue);font-size:16px}
 .br-desk{display:inline}
 @media (max-width:860px){.br-desk{display:none}}
 #first,#second{scroll-margin-top:82px}
+
+/* ---- camp promo band (home) ---- */
+.camp-band{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  text-decoration:none;border-radius:22px;padding:26px 30px;color:#fff;
+  background:radial-gradient(600px 300px at 88% -20%,rgba(69,135,196,.55),transparent 65%),
+             linear-gradient(150deg,#0A2338,#123A5A);
+  border:1px solid rgba(231,180,76,.32);box-shadow:0 30px 60px -45px rgba(14,44,72,.9)}
+.camp-band-k{display:block;font-size:11.5px;letter-spacing:.18em;color:#E7B44C;font-weight:800;margin-bottom:8px}
+.camp-band-txt b{display:block;font-size:20px;font-weight:800;margin-bottom:6px}
+.camp-band-txt span:last-child{color:#BFD5E6;font-size:14px;line-height:1.7}
+.camp-band-side{display:flex;align-items:center;gap:18px}
+.camp-band-price{font-size:30px;font-weight:800;color:#fff}
+.camp-band-price small{font-size:13px;color:#BFD5E6;font-weight:600}
+.camp-band-btn{background:linear-gradient(180deg,#F0C264,#DDA43B);color:#231703;border-radius:12px;
+  padding:12px 20px;font-weight:800;font-size:14.5px;white-space:nowrap}
+@media(max-width:640px){.camp-band{padding:22px}.camp-band-txt b{font-size:17px}.camp-band-price{font-size:24px}}
+
+/* camp price box alignment */
+.c-pricebox>div:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.c-pricebox .c-price{align-items:baseline;gap:8px}
